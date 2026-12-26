@@ -41,8 +41,8 @@ rejected before a request is made.
     :start-after: [START howto_toolset_databricks_unity_mcp]
     :end-before: [END howto_toolset_databricks_unity_mcp]
 
-The service name, connection ID, and optional ``workspace_id`` are templated when the toolset is
-passed to ``AgentOperator`` or ``@task.agent``.
+The service name and connection ID are templated when the toolset is passed to ``AgentOperator`` or
+``@task.agent``.
 
 Unity Ontology and Genie One
 ----------------------------
@@ -78,17 +78,6 @@ metric formulas, and authoritative tables instead of guessing them.
 The connection's identity needs ``EXECUTE`` on ``system.ai.genie_one_mcp``, ``USE CATALOG`` on
 ``system``, and ``USE SCHEMA`` on ``system.ai``, as well as permissions on any underlying ontology
 assets or tables it accesses.
-
-If your Databricks workspace requires the ``o`` query parameter (``?o=<workspace-id>``) to route
-gateway requests to the workspace, pass ``workspace_id``:
-
-.. code-block:: python
-
-    DatabricksUnityMCPToolset(
-        "system.ai.genie_one_mcp",
-        databricks_conn_id="databricks_default",
-        workspace_id="1234567890123456",
-    )
 
 Caller identity and authentication
 ----------------------------------
